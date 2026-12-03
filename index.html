@@ -148,89 +148,82 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 @keyframes fadeUp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ===== Ultra-Premium Branded Bottom Sheet (Mobile & Desktop) ===== */
-.bs-ov{position:fixed;inset:0;z-index:1000;background:rgba(4,1,10,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility 0s .28s;display:flex;align-items:flex-end;justify-content:center}
-.bs-ov.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .28s ease}
-@media(min-width:680px){.bs-ov{align-items:center;padding:20px}}
 
-.bs-sheet{width:100%;max-width:500px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
-  background:radial-gradient(120% 80% at 50% -10%,rgba(124,42,232,.34),transparent 58%),linear-gradient(180deg,#150826 0%,#0b0316 100%);
-  border:1px solid rgba(192,132,252,.28);border-bottom:0;border-radius:30px 30px 0 0;
-  padding:12px 22px calc(24px + env(safe-area-inset-bottom,0));color:#fff;text-align:left;
-  box-shadow:0 -24px 70px rgba(0,0,0,.85),0 0 60px rgba(124,42,232,.25);
-  transform:translate3d(0,100%,0);transition:transform .42s cubic-bezier(.22,1,.36,1);scrollbar-width:none}
-.bs-sheet::-webkit-scrollbar{display:none}
-.bs-ov.on .bs-sheet{transform:translate3d(0,0,0)}
-@media(min-width:680px){
-  .bs-sheet{border-radius:28px;border-bottom:1px solid rgba(192,132,252,.28);padding:16px 26px 26px;transform:translate3d(0,28px,0) scale(.97)}
-  .bs-ov.on .bs-sheet{transform:none}
-}
+/* ===== Stacked-Card Interactive Question Deck (Reference-Matched) ===== */
+.q-ov{position:fixed;inset:0;z-index:1000;background:rgba(7,2,14,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;padding:20px 16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease,visibility 0s .26s}
+.q-ov.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .26s ease}
+@media(max-width:520px){.q-ov{align-items:flex-end;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0))}}
 
-.bs-handle{width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 16px;cursor:grab}
-@media(min-width:680px){.bs-handle{display:none}}
+.q-deck{position:relative;width:100%;max-width:410px;transform:translate3d(0,28px,0) scale(.96);transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.q-ov.on .q-deck{transform:none}
 
-.bs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.bs-brand{display:flex;align-items:center;gap:10px}
-.bs-emblem{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#7c2ae8,#a855f7);display:grid;place-items:center;box-shadow:0 8px 22px -6px rgba(168,85,247,.75);flex:none}
-.bs-emblem svg{width:20px;height:20px}
-.bs-kicker{display:block;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d8b4fe}
-.bs-title{display:block;font:800 18px/1.15 Inter,sans-serif;letter-spacing:-.02em;color:#fff;margin-top:3px}
-.bs-x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#e9d5ff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .15s;flex:none}
-.bs-x:hover{background:rgba(255,255,255,.15);color:#fff}
-.bs-x:active{transform:scale(.92)}
+/* Subtle tilted white card peeking behind (exact deck effect) */
+.q-deck::before{content:"";position:absolute;inset:2px 4px;border-radius:30px;background:rgba(255,255,255,.52);transform:rotate(3.5deg);pointer-events:none;transition:transform .35s ease}
+.q-ov.on .q-deck::before{transform:rotate(3.5deg)}
 
-.bs-prog{height:4px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin-bottom:18px}
-.bs-prog i{display:block;height:100%;width:50%;border-radius:99px;background:linear-gradient(90deg,#7c2ae8,#c084fc,#f2c9ae);transition:width .4s cubic-bezier(.22,1,.36,1)}
+.q-card{position:relative;z-index:2;background:#ffffff;color:#18181b;border-radius:30px;padding:26px 24px 24px;
+  box-shadow:0 32px 70px -12px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.08);text-align:left;max-height:88dvh;overflow-y:auto;scrollbar-width:none}
+.q-card::-webkit-scrollbar{display:none}
 
-.bs-intro{font-size:13.5px;color:#c4b5d6;margin-bottom:16px;line-height:1.45}
+/* Top segmented progress bar + circular close button */
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+.q-segs{flex:1;display:flex;gap:6px;align-items:center}
+.q-segs i{flex:1;height:4px;border-radius:99px;background:#e4e4e7;overflow:hidden;position:relative;display:block}
+.q-segs i::after{content:"";position:absolute;inset:0;width:0;border-radius:99px;background:#18181b;transition:width .35s cubic-bezier(.22,1,.36,1)}
+.q-segs i.done::after{width:100%}
+.q-segs i.cur::after{width:60%;background:#7c2ae8}
+.q-x{width:30px;height:30px;border-radius:50%;border:0;background:#d4d4d8;color:#fff;font-size:18px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none;transition:background .2s,transform .15s}
+.q-x:hover{background:#18181b}
+.q-x:active{transform:scale(.92)}
 
-.bs-fld{margin-bottom:14px}
-.bs-lbl{display:flex;align-items:center;justify-content:space-between;font:600 11.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#d8b4fe;margin-bottom:7px}
-.bs-lbl small{text-transform:none;letter-spacing:0;color:#9b8ab5;font-weight:500;font-size:11.5px}
+/* Step Slide Container */
+.q-step{animation:qIn .28s cubic-bezier(.22,1,.36,1)}
+@keyframes qIn{from{opacity:0;transform:translate3d(14px,0,0)}to{opacity:1;transform:none}}
 
-.bs-iw{position:relative;display:flex;align-items:center}
-.bs-iw svg{position:absolute;left:13px;width:16px;height:16px;stroke:#a78bfa;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.bs-in{width:100%;height:46px;border-radius:14px;border:1px solid rgba(192,132,252,.24);background:rgba(255,255,255,.055);color:#fff;padding:0 14px 0 40px;font:500 15px Inter,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
-.bs-in.no-ic{padding-left:14px}
-.bs-in:focus{border-color:#c084fc;background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(168,85,247,.22)}
-.bs-in::placeholder{color:#8674a1}
+.q-num{font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#3f3f46;margin-bottom:10px}
+.q-title{font:700 24px/1.22 Inter,-apple-system,system-ui,sans-serif;letter-spacing:-.03em;color:#111114;margin-bottom:22px}
+.q-hint{font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase;color:#a1a1aa;margin-bottom:12px}
 
-/* Role Grid Cards */
-.bs-rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media(max-width:420px){.bs-rgrid{grid-template-columns:repeat(2,1fr)}}
-.bs-rcard{padding:11px 8px;border-radius:14px;border:1px solid rgba(192,132,252,.22);background:rgba(255,255,255,.045);color:#e9d5ff;font:600 12.5px/1.2 Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:all .18s}
-.bs-rcard span.em{font-size:17px;line-height:1}
-.bs-rcard:hover{background:rgba(168,85,247,.16);border-color:rgba(192,132,252,.45)}
-.bs-rcard.on{background:linear-gradient(145deg,rgba(124,42,232,.48),rgba(168,85,247,.28));border-color:#c084fc;color:#fff;box-shadow:0 8px 20px -10px rgba(168,85,247,.9)}
+/* Tactile Pill Radio Options (Reference 2 style) */
+.q-opts{display:grid;gap:10px}
+.q-opt{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:999px;border:1.5px solid #ececf0;background:#fafafa;color:#18181b;font:600 15px/1.2 Inter,sans-serif;cursor:pointer;text-align:left;transition:all .18s ease}
+.q-opt:hover{border-color:#c4b5fd;background:#faf5ff}
+.q-opt .rad{width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;flex:none;transition:all .18s ease;background:#fff}
+.q-opt .rad::after{content:"";width:10px;height:10px;border-radius:50%;background:#7c2ae8;transform:scale(0);transition:transform .18s cubic-bezier(.2,1.4,.4,1)}
+.q-opt.on{border-color:#7c2ae8;background:#f5f0ff;box-shadow:0 6px 20px -12px rgba(124,42,232,.45)}
+.q-opt.on .rad{border-color:#7c2ae8}
+.q-opt.on .rad::after{transform:scale(1)}
 
-/* Chips for Price & Promo */
-.bs-chips{display:flex;flex-wrap:wrap;gap:7px}
-.bs-chip{padding:9px 13px;border-radius:12px;border:1px solid rgba(192,132,252,.24);background:rgba(255,255,255,.05);color:#e9d5ff;font:600 12.5px/1 Inter,sans-serif;cursor:pointer;transition:all .18s;position:relative}
-.bs-chip:hover{background:rgba(168,85,247,.18)}
-.bs-chip.on{background:linear-gradient(135deg,#7c2ae8,#a855f7);border-color:transparent;color:#fff;box-shadow:0 8px 18px -8px rgba(168,85,247,.9)}
+/* Clean Minimal Inputs */
+.q-flds{display:grid;gap:12px}
+.q-fld label{display:block;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#71717a;margin-bottom:6px}
+.q-in{width:100%;height:48px;border-radius:16px;border:1.5px solid #e4e4e7;background:#fafafa;color:#111114;padding:0 16px;font:500 15px Inter,sans-serif;outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.q-in:focus{border-color:#7c2ae8;background:#fff;box-shadow:0 0 0 3px rgba(124,42,232,.12)}
+.q-in::placeholder{color:#a1a1aa}
 
-.bs-promo-box{margin-top:10px;padding:12px;border-radius:16px;background:rgba(124,42,232,.12);border:1px dashed rgba(192,132,252,.38)}
+.q-loc-pill{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-weight:600;color:#6d28d9;background:#f5f0ff;padding:5px 11px;border-radius:999px}
 
-.bs-acts{display:flex;gap:10px;margin-top:20px}
-.bs-btn{flex:1;height:48px;border-radius:14px;border:0;font:700 15px/1 Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .2s}
-.bs-btn:active{transform:scale(.98)}
-.bs-btn.pri{background:linear-gradient(135deg,#7c2ae8,#a855f7 60%,#c084fc);color:#fff;box-shadow:0 14px 30px -10px rgba(124,42,232,.85)}
-.bs-btn.pri:hover{filter:brightness(1.08)}
-.bs-btn.pri:disabled{opacity:.55;cursor:not-allowed}
-.bs-btn.sec{flex:0 0 auto;padding:0 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#e9d5ff}
-.bs-err{margin-top:10px;font-size:12.5px;color:#fda4af;min-height:18px;font-weight:500}
+/* Bottom Navigation Row (Back + Vibrant Next Button) */
+.q-nav{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:28px}
+.q-back{border:0;background:transparent;color:#3f3f46;font:600 15px/1 Inter,sans-serif;cursor:pointer;padding:12px 10px;border-radius:12px;transition:color .15s,background .15s}
+.q-back:hover{color:#111114;background:#f4f4f5}
+.q-back[hidden]{display:none}
+.q-next{height:48px;min-width:118px;padding:0 26px;border:0;border-radius:16px;background:#b7f472;color:#14280a;font:700 15px/1 Inter,sans-serif;cursor:pointer;transition:transform .15s,filter .2s,background .2s}
+.q-next:hover{filter:brightness(.96)}
+.q-next:active{transform:scale(.97)}
+.q-next:disabled{opacity:.5;cursor:not-allowed}
+.q-err{margin-top:12px;font-size:12.5px;color:#dc2626;font-weight:600;min-height:18px}
 
-/* VIP Boarding Pass Confirmation Ticket */
-.vip-card{background:linear-gradient(145deg,rgba(124,42,232,.28),rgba(17,7,32,.9));border:1px solid rgba(192,132,252,.45);border-radius:20px;padding:18px;margin:10px 0 16px;position:relative;overflow:hidden}
-.vip-card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);pointer-events:none}
-.vip-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.vip-tag{font:800 10.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4ade80;background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.4);padding:5px 10px;border-radius:999px}
-.vip-no{font:700 12px/1 ui-monospace,Menlo,monospace;color:#d8b4fe}
-.vip-nm{font:800 22px/1.15 Inter,sans-serif;color:#fff;letter-spacing:-.02em}
-.vip-meta{font-size:13px;color:#c4b5d6;margin-top:4px}
-.vip-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.18);font-size:12px;color:#e9d5ff;font-weight:600}
-.bs-wa{width:100%;height:46px;border-radius:14px;background:#25D366;color:#052e16;font:700 14.5px/1 Inter,sans-serif;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-bottom:8px;transition:filter .2s}
-.bs-wa:hover{filter:brightness(1.06)}
+/* VIP Done State inside White Card */
+.q-done{text-align:center;padding:8px 0 4px}
+.q-ok{width:54px;height:54px;border-radius:50%;background:#dcfce7;color:#15803d;font-size:26px;font-weight:800;display:grid;place-items:center;margin:0 auto 14px}
+.q-ticket{background:#110620;color:#fff;border-radius:20px;padding:18px;margin:16px 0;text-align:left;position:relative;overflow:hidden}
+.q-ticket::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.55),transparent 70%)}
+.q-tk-top{display:flex;justify-content:space-between;align-items:center;font:700 11px/1 ui-monospace,Menlo,monospace;color:#c084fc;margin-bottom:10px}
+.q-tk-nm{font:800 20px/1.2 Inter,sans-serif;color:#fff}
+.q-tk-meta{font-size:12.5px;color:#c4b5d6;margin-top:3px}
+.q-wa{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:16px;background:#25D366;color:#052e16;font:700 14.5px/1 Inter,sans-serif;text-decoration:none;margin-bottom:8px}
 .hp-trap{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 
 </style>
@@ -312,155 +305,135 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
   </footer>
 </div>
 
-<!-- Ultra-Premium Branded Bottom Sheet -->
-<div class="bs-ov" id="eaModal" role="dialog" aria-modal="true" aria-labelledby="eaTitle">
-  <div class="bs-sheet" id="bsSheet">
-    <div class="bs-handle" id="bsHandle" aria-hidden="true"></div>
 
-    <div class="bs-head">
-      <div class="bs-brand">
-        <span class="bs-emblem">
-          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M14 46V18h7.5L32 32 42.5 18H50v28h-6.8V30.5L34.5 41h-5L20.8 30.5V46H14z" fill="#fff"/>
-          </svg>
-        </span>
-        <div>
-          <span class="bs-kicker" id="eaStepTag">STEP 1 OF 2 · VIP EARLY ACCESS</span>
-          <span class="bs-title" id="eaTitle">Claim Your MogEdit Pass</span>
+<!-- Stacked-Card Interactive Early Access Deck -->
+<div class="q-ov" id="eaModal" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="q-deck">
+    <div class="q-card">
+      <div class="q-top">
+        <div class="q-segs" id="qSegs" aria-hidden="true">
+          <i class="cur"></i><i></i><i></i><i></i><i></i><i></i>
         </div>
-      </div>
-      <button type="button" class="bs-x" id="eaClose" aria-label="Close">×</button>
-    </div>
-
-    <div class="bs-prog" aria-hidden="true"><i id="eaProgBar"></i></div>
-
-    <form id="eaForm" novalidate>
-      <input type="text" name="website_url" id="hpTrap" class="hp-trap" tabindex="-1" autocomplete="off">
-
-      <!-- STEP 1 -->
-      <div id="eaStep1">
-        <p class="bs-intro">Unlock priority access on <strong>Dec 10, 2026</strong> + founding creator perks on <strong>mogedit.in</strong>.</p>
-
-        <div class="bs-fld">
-          <label class="bs-lbl" for="fName">Full Name <small>Required</small></label>
-          <div class="bs-iw">
-            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <input class="bs-in" id="fName" type="text" maxlength="80" required placeholder="e.g. Aarav Sharma">
-          </div>
-        </div>
-
-        <div class="bs-fld">
-          <label class="bs-lbl" for="fEmail">Email Address <small>Required</small></label>
-          <div class="bs-iw">
-            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-            <input class="bs-in" id="fEmail" type="email" maxlength="120" required placeholder="you@example.com">
-          </div>
-        </div>
-
-        <div class="bs-fld">
-          <label class="bs-lbl">What describes you best? <small>Tap one</small></label>
-          <div class="bs-rgrid" data-group="role">
-            <button type="button" class="bs-rcard on" data-v="YouTuber"><span class="em">🎬</span>YouTuber</button>
-            <button type="button" class="bs-rcard" data-v="Video Editor"><span class="em">✂️</span>Video Editor</button>
-            <button type="button" class="bs-rcard" data-v="Reel Creator"><span class="em">📱</span>Reel Creator</button>
-            <button type="button" class="bs-rcard" data-v="Developer"><span class="em">💻</span>Developer</button>
-            <button type="button" class="bs-rcard" data-v="Agency / Brand"><span class="em">🚀</span>Agency</button>
-            <button type="button" class="bs-rcard" data-v="Other"><span class="em">✨</span>Other</button>
-          </div>
-        </div>
-
-        <div class="bs-fld">
-          <label class="bs-lbl" for="fLoc">Your Location <small>Auto-detected</small></label>
-          <div class="bs-iw">
-            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <input class="bs-in" id="fLoc" type="text" maxlength="100" placeholder="Detecting city &amp; country...">
-          </div>
-        </div>
-
-        <div class="bs-acts">
-          <button type="button" class="bs-btn pri" id="eaNext">Continue to Step 2 →</button>
-        </div>
+        <button type="button" class="q-x" id="eaClose" aria-label="Close">×</button>
       </div>
 
-      <!-- STEP 2 -->
-      <div id="eaStep2" hidden>
-        <p class="bs-intro">Optional 10-second survey — helps us shape pricing &amp; paid creator partnerships.</p>
+      <form id="eaForm" novalidate>
+        <input type="text" name="website_url" id="hpTrap" class="hp-trap" tabindex="-1" autocomplete="off">
 
-        <div class="bs-fld">
-          <label class="bs-lbl" for="fPhone">Phone / WhatsApp <small>Optional</small></label>
-          <div class="bs-iw">
-            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <input class="bs-in" id="fPhone" type="tel" maxlength="20" placeholder="+91 98765 43210">
+        <!-- Q1: Role -->
+        <div class="q-step" data-step="0">
+          <div class="q-num">QUESTION 01</div>
+          <h2 class="q-title" id="qTitle">What best describes you?</h2>
+          <div class="q-hint">SELECT ONLY ONE</div>
+          <div class="q-opts" data-group="role">
+            <button type="button" class="q-opt on" data-v="YouTuber"><span class="rad"></span>YouTuber</button>
+            <button type="button" class="q-opt" data-v="Video Editor"><span class="rad"></span>Video Editor</button>
+            <button type="button" class="q-opt" data-v="Reel Creator"><span class="rad"></span>Reel / Shorts Creator</button>
+            <button type="button" class="q-opt" data-v="Developer"><span class="rad"></span>Developer</button>
+            <button type="button" class="q-opt" data-v="Agency / Brand"><span class="rad"></span>Agency / Brand</button>
           </div>
         </div>
 
-        <div class="bs-fld">
-          <label class="bs-lbl" for="fChan">Channel / Instagram / Portfolio <small>Optional</small></label>
-          <div class="bs-iw">
-            <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <input class="bs-in" id="fChan" type="text" maxlength="160" placeholder="youtube.com/@handle or instagram.com/...">
-          </div>
-        </div>
-
-        <div class="bs-fld">
-          <label class="bs-lbl">Fair monthly price for MogEdit? <small>Pick one</small></label>
-          <div class="bs-chips" data-group="price">
-            <button type="button" class="bs-chip" data-v="Free">Free</button>
-            <button type="button" class="bs-chip" data-v="₹149/mo">₹149/mo</button>
-            <button type="button" class="bs-chip on" data-v="₹299/mo">₹299/mo ★</button>
-            <button type="button" class="bs-chip" data-v="₹499/mo">₹499/mo</button>
-            <button type="button" class="bs-chip" data-v="Pay-per-video">Pay-per-video</button>
-          </div>
-        </div>
-
-        <div class="bs-fld">
-          <label class="bs-lbl">Interested in promoting MogEdit?</label>
-          <div class="bs-chips" data-group="promote">
-            <button type="button" class="bs-chip" data-v="Yes">Yes, count me in</button>
-            <button type="button" class="bs-chip" data-v="Maybe">Maybe later</button>
-            <button type="button" class="bs-chip on" data-v="No">Not right now</button>
-          </div>
-
-          <div class="bs-promo-box" id="promoChargeWrap" hidden>
-            <label class="bs-lbl" for="fCharge" style="margin-bottom:8px">Your Promotion Charge <small>Optional</small></label>
-            <div class="bs-chips" data-group="chargePreset" style="margin-bottom:9px">
-              <button type="button" class="bs-chip on" data-v="Free Pro / Barter">Free Pro / Barter</button>
-              <button type="button" class="bs-chip" data-v="₹500–₹2,000">₹500–₹2K</button>
-              <button type="button" class="bs-chip" data-v="₹2,000–₹5,000">₹2K–₹5K</button>
-              <button type="button" class="bs-chip" data-v="₹5,000+">₹5K+</button>
+        <!-- Q2: Name, Email & Auto-Location -->
+        <div class="q-step" data-step="1" hidden>
+          <div class="q-num">QUESTION 02</div>
+          <h2 class="q-title">Where should we send your VIP invite?</h2>
+          <div class="q-flds">
+            <div class="q-fld">
+              <label for="fName">FULL NAME *</label>
+              <input class="q-in" id="fName" type="text" maxlength="80" required placeholder="e.g. Aarav Sharma">
             </div>
-            <input class="bs-in no-ic" id="fCharge" type="text" maxlength="80" placeholder="Or type your custom reel / video rate">
+            <div class="q-fld">
+              <label for="fEmail">EMAIL ADDRESS *</label>
+              <input class="q-in" id="fEmail" type="email" maxlength="120" required placeholder="you@example.com">
+            </div>
+            <div class="q-fld">
+              <label for="fLoc">LOCATION (AUTO-FILLED)</label>
+              <input class="q-in" id="fLoc" type="text" maxlength="100" placeholder="Detecting your city...">
+            </div>
           </div>
         </div>
 
-        <div class="bs-acts">
-          <button type="button" class="bs-btn sec" id="eaBack">← Back</button>
-          <button type="submit" class="bs-btn pri" id="eaSubmit">Unlock VIP Pass ✓</button>
-        </div>
-      </div>
-
-      <!-- VIP TICKET CONFIRMATION -->
-      <div id="eaDone" hidden>
-        <div class="vip-card">
-          <div class="vip-top">
-            <span class="vip-tag">● CONFIRMED VIP PASS</span>
-            <span class="vip-no" id="vipCode">#MG-2026</span>
-          </div>
-          <div class="vip-nm" id="vipName">Creator</div>
-          <div class="vip-meta" id="vipMeta">YouTuber · mogedit.in</div>
-          <div class="vip-foot">
-            <span>LAUNCH: DEC 10, 2026</span>
-            <span>MOGEDIT.IN</span>
+        <!-- Q3: Fair Price -->
+        <div class="q-step" data-step="2" hidden>
+          <div class="q-num">QUESTION 03</div>
+          <h2 class="q-title">What monthly price feels fair for MogEdit?</h2>
+          <div class="q-hint">SELECT ONLY ONE</div>
+          <div class="q-opts" data-group="price">
+            <button type="button" class="q-opt" data-v="Free"><span class="rad"></span>Free plan only</button>
+            <button type="button" class="q-opt" data-v="₹149/mo"><span class="rad"></span>₹149 / month</button>
+            <button type="button" class="q-opt on" data-v="₹299/mo"><span class="rad"></span>₹299 / month</button>
+            <button type="button" class="q-opt" data-v="₹499/mo"><span class="rad"></span>₹499 / month</button>
+            <button type="button" class="q-opt" data-v="Pay-per-video"><span class="rad"></span>Pay per video export</button>
           </div>
         </div>
-        <a class="bs-wa" id="waShareBtn" target="_blank" rel="noopener" href="https://wa.me/?text=Check%20out%20MogEdit%20%E2%80%94%207%20AI%20Creator%20Studios%20launching%20Dec%2010%20on%20https%3A%2F%2Fmogedit.in">
-          Share with Creator Friends on WhatsApp ↗
-        </a>
-        <button type="button" class="bs-btn sec" id="eaDoneBtn" style="width:100%">Done</button>
-      </div>
 
-      <div class="bs-err" id="eaErr"></div>
-    </form>
+        <!-- Q4: Promote MogEdit? -->
+        <div class="q-step" data-step="3" hidden>
+          <div class="q-num">QUESTION 04</div>
+          <h2 class="q-title">Would you like to promote MogEdit?</h2>
+          <div class="q-hint">SELECT ONLY ONE</div>
+          <div class="q-opts" data-group="promote">
+            <button type="button" class="q-opt" data-v="Yes"><span class="rad"></span>Yes, I'd love to collaborate</button>
+            <button type="button" class="q-opt" data-v="Maybe"><span class="rad"></span>Maybe later</button>
+            <button type="button" class="q-opt on" data-v="No"><span class="rad"></span>Not right now</button>
+          </div>
+        </div>
+
+        <!-- Q5: Promo Charge (auto-skipped if Q4 == No) -->
+        <div class="q-step" data-step="4" hidden>
+          <div class="q-num">QUESTION 05</div>
+          <h2 class="q-title">What's your expected promotion charge?</h2>
+          <div class="q-hint">SELECT ONE OR TYPE BELOW</div>
+          <div class="q-opts" data-group="chargePreset" style="margin-bottom:12px">
+            <button type="button" class="q-opt on" data-v="Free Pro / Barter"><span class="rad"></span>Free Pro Access / Barter</button>
+            <button type="button" class="q-opt" data-v="₹500–₹2,000"><span class="rad"></span>₹500 – ₹2,000</button>
+            <button type="button" class="q-opt" data-v="₹2,000–₹5,000"><span class="rad"></span>₹2,000 – ₹5,000</button>
+            <button type="button" class="q-opt" data-v="₹5,000+"><span class="rad"></span>₹5,000+</button>
+          </div>
+          <input class="q-in" id="fCharge" type="text" maxlength="80" placeholder="Optional: custom rate per reel/video">
+        </div>
+
+        <!-- Q6: Optional Channel & Phone -->
+        <div class="q-step" data-step="5" hidden>
+          <div class="q-num">FINAL STEP · OPTIONAL</div>
+          <h2 class="q-title">Drop your channel or WhatsApp</h2>
+          <div class="q-flds">
+            <div class="q-fld">
+              <label for="fChan">CHANNEL / INSTAGRAM LINK (OPTIONAL)</label>
+              <input class="q-in" id="fChan" type="text" maxlength="160" placeholder="youtube.com/@handle or @instagram">
+            </div>
+            <div class="q-fld">
+              <label for="fPhone">PHONE / WHATSAPP (OPTIONAL)</label>
+              <input class="q-in" id="fPhone" type="tel" maxlength="20" placeholder="+91 98765 43210">
+            </div>
+          </div>
+        </div>
+
+        <!-- DONE -->
+        <div class="q-step q-done" id="qDone" hidden>
+          <div class="q-ok">✓</div>
+          <h2 class="q-title" style="margin-bottom:6px">You're on the VIP List!</h2>
+          <p style="font-size:13.5px;color:#52525b">We'll notify you the moment mogedit.in goes live.</p>
+          <div class="q-ticket">
+            <div class="q-tk-top"><span>MOGEDIT VIP PASS</span><span id="vipCode">#MG-2026</span></div>
+            <div class="q-tk-nm" id="vipName">Creator</div>
+            <div class="q-tk-meta" id="vipMeta">YouTuber · mogedit.in</div>
+          </div>
+          <a class="q-wa" target="_blank" rel="noopener" href="https://wa.me/?text=Check%20out%20MogEdit%20%E2%80%94%207%20AI%20Creator%20Studios%20launching%20Dec%2010%20on%20https%3A%2F%2Fmogedit.in">
+            Share mogedit.in on WhatsApp ↗
+          </a>
+          <button type="button" class="q-back" id="eaDoneBtn" style="width:100%">Close</button>
+        </div>
+
+        <div class="q-err" id="eaErr"></div>
+
+        <div class="q-nav" id="qNav">
+          <button type="button" class="q-back" id="qBack" hidden>Back</button>
+          <button type="button" class="q-next" id="qNext">Next</button>
+        </div>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -468,7 +441,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 (function () {
   "use strict";
 
-  // Pre-connected to your live MogEdit Google Apps Script Web App
+  // Pre-connected live MogEdit Google Apps Script Web App
   var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby2ZT-s3GA4zNTlD3fLqooejuoM46p5bBTsgPJ_5164nb6L5cDlkBSFyp6GRs87wSSE/exec";
 
   // Change 10 to 08 if launching on December 8, 2026 (IST)
@@ -486,11 +459,10 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
   tick();
   setInterval(tick, 1000);
 
-  // Tap/click curtain to lift & peek
   var stage = document.getElementById("curtainStage");
   if (stage) stage.addEventListener("click", function () { stage.classList.toggle("lift"); });
 
-  // Silent IP auto-location (zero GPS permission prompt)
+  // Silent IP auto-location
   var locInput = document.getElementById("fLoc");
   var locLoaded = false;
   function detectLocation() {
@@ -508,97 +480,62 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
       .catch(function () { if (!locInput.value.trim()) locInput.placeholder = "City, Country"; });
   }
 
-  // Bottom-Sheet Modal Controller + Swipe-Down to Close
+  // Stacked-Card Quiz Controller
   var modal = document.getElementById("eaModal");
-  var sheet = document.getElementById("bsSheet");
   var waitForm = document.getElementById("waitForm");
   var heroEmail = document.getElementById("emailIn");
   var heroMsg = document.getElementById("formMsg");
-  var eaForm = document.getElementById("eaForm");
-  var step1 = document.getElementById("eaStep1");
-  var step2 = document.getElementById("eaStep2");
-  var doneEl = document.getElementById("eaDone");
-  var stepTag = document.getElementById("eaStepTag");
-  var titleEl = document.getElementById("eaTitle");
-  var progBar = document.getElementById("eaProgBar");
+  var steps = Array.from(document.querySelectorAll(".q-step[data-step]"));
+  var segs = Array.from(document.querySelectorAll("#qSegs i"));
+  var doneEl = document.getElementById("qDone");
+  var navEl = document.getElementById("qNav");
+  var backBtn = document.getElementById("qBack");
+  var nextBtn = document.getElementById("qNext");
   var errEl = document.getElementById("eaErr");
-  var promoWrap = document.getElementById("promoChargeWrap");
 
   var state = { role: "YouTuber", price: "₹299/mo", promote: "No", chargePreset: "Free Pro / Barter" };
+  var curStep = 0;
 
-  document.querySelectorAll("[data-group]").forEach(function (grp) {
+  document.querySelectorAll(".q-opts").forEach(function (grp) {
     var key = grp.getAttribute("data-group");
     grp.addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-v]");
+      var b = e.target.closest(".q-opt");
       if (!b) return;
-      grp.querySelectorAll("button[data-v]").forEach(function (x) { x.classList.remove("on"); });
+      grp.querySelectorAll(".q-opt").forEach(function (x) { x.classList.remove("on"); });
       b.classList.add("on");
       state[key] = b.getAttribute("data-v") || "";
-      if (key === "promote") promoWrap.hidden = state.promote === "No";
     });
   });
 
-  function setStep(n) {
+  function renderStep(idx) {
+    curStep = idx;
     errEl.textContent = "";
-    step1.hidden = n !== 1;
-    step2.hidden = n !== 2;
-    doneEl.hidden = n !== 3;
-    if (n === 1) {
-      stepTag.textContent = "STEP 1 OF 2 · VIP EARLY ACCESS";
-      titleEl.textContent = "Claim Your MogEdit Pass";
-      progBar.style.width = "50%";
-    } else if (n === 2) {
-      stepTag.textContent = "STEP 2 OF 2 · CREATOR SURVEY";
-      titleEl.textContent = "Personalise Your Launch";
-      progBar.style.width = "100%";
-    } else {
-      stepTag.textContent = "MOGEDIT FOUNDING CREATOR";
-      titleEl.textContent = "You're on the VIP List!";
-      progBar.style.width = "100%";
+    doneEl.hidden = true;
+    navEl.style.display = "flex";
+    steps.forEach(function (el, i) { el.hidden = i !== curStep; });
+    segs.forEach(function (s, i) {
+      s.className = i < curStep ? "done" : (i === curStep ? "cur" : "");
+    });
+    backBtn.hidden = curStep === 0;
+    nextBtn.textContent = curStep === 5 ? "Finish ✓" : "Next";
+    if (curStep === 1) {
+      setTimeout(function () {
+        var nm = document.getElementById("fName");
+        if (nm && !nm.value) nm.focus();
+      }, 120);
     }
-    sheet.scrollTop = 0;
   }
 
   function openModal(prefillEmail) {
-    setStep(1);
     if (prefillEmail) document.getElementById("fEmail").value = prefillEmail;
+    renderStep(0);
     modal.classList.add("on");
     document.body.style.overflow = "hidden";
     detectLocation();
-    setTimeout(function () {
-      var nm = document.getElementById("fName");
-      if (nm && !nm.value) nm.focus();
-    }, 180);
   }
   function closeModal() {
     modal.classList.remove("on");
     document.body.style.overflow = "";
-    sheet.style.transform = "";
-  }
-
-  // Swipe-down gesture on mobile bottom sheet handle
-  var startY = 0, dragging = false;
-  var handle = document.getElementById("bsHandle");
-  if (handle) {
-    handle.addEventListener("touchstart", function (e) {
-      if (sheet.scrollTop > 0) return;
-      startY = e.touches[0].clientY;
-      dragging = true;
-      sheet.style.transition = "none";
-    }, { passive: true });
-    handle.addEventListener("touchmove", function (e) {
-      if (!dragging) return;
-      var dy = Math.max(0, e.touches[0].clientY - startY);
-      sheet.style.transform = "translate3d(0," + dy + "px,0)";
-    }, { passive: true });
-    handle.addEventListener("touchend", function (e) {
-      if (!dragging) return;
-      dragging = false;
-      sheet.style.transition = "";
-      var dy = e.changedTouches[0].clientY - startY;
-      if (dy > 90) closeModal();
-      else sheet.style.transform = "";
-    });
   }
 
   waitForm.addEventListener("submit", function (e) {
@@ -610,33 +547,18 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
   modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
-  document.getElementById("eaNext").onclick = function () {
-    errEl.textContent = "";
-    var name = document.getElementById("fName").value.trim();
-    var email = document.getElementById("fEmail").value.trim();
-    if (name.length < 2) { errEl.textContent = "Please enter your full name."; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = "Please enter a valid email address."; return; }
-    setStep(2);
+  backBtn.onclick = function () {
+    if (curStep === 5 && state.promote === "No") renderStep(3);
+    else if (curStep > 0) renderStep(curStep - 1);
   };
-  document.getElementById("eaBack").onclick = function () { setStep(1); };
 
-  try {
-    var prev = localStorage.getItem("mogedit_wait_email");
-    if (prev && heroMsg) {
-      heroMsg.textContent = "VIP Pass reserved for " + prev + " — see you on Dec 10!";
-      heroMsg.className = "fmsg ok";
-    }
-  } catch (_) {}
-
-  eaForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
+  async function submitAll() {
     errEl.textContent = "";
     var lastTs = Number(localStorage.getItem("mogedit_last_sub_ts") || 0);
     if (Date.now() - lastTs < 45000) {
       errEl.textContent = "Please wait a moment before submitting again.";
       return;
     }
-
     var name = document.getElementById("fName").value.trim();
     var email = document.getElementById("fEmail").value.trim().toLowerCase();
     var phone = document.getElementById("fPhone").value.trim();
@@ -646,21 +568,17 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
     var promoCharge = state.promote === "No" ? "" : (customCharge || state.chargePreset);
     var hp = document.getElementById("hpTrap").value;
 
-    var payload = {
-      name: name, email: email, phone: phone, role: state.role, location: loc,
-      channel: chan, fairPrice: state.price, willPromote: state.promote,
-      promoCharge: promoCharge, source: location.hostname || "mogedit.in", website_url: hp
-    };
-
-    var subBtn = document.getElementById("eaSubmit");
-    subBtn.disabled = true;
-    subBtn.textContent = "Reserving VIP Pass...";
-
+    nextBtn.disabled = true;
+    nextBtn.textContent = "Saving...";
     try {
       var res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          name: name, email: email, phone: phone, role: state.role, location: loc,
+          channel: chan, fairPrice: state.price, willPromote: state.promote,
+          promoCharge: promoCharge, source: location.hostname || "mogedit.in", website_url: hp
+        })
       });
       var data = await res.json().catch(function () { return { ok: res.ok }; });
       if (!data.ok && data.error) throw new Error(data.error);
@@ -670,10 +588,13 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
         localStorage.setItem("mogedit_last_sub_ts", String(Date.now()));
       } catch (_) {}
 
+      steps.forEach(function (el) { el.hidden = true; });
+      segs.forEach(function (s) { s.className = "done"; });
+      navEl.style.display = "none";
+      doneEl.hidden = false;
       document.getElementById("vipCode").textContent = "#MG-" + String(1000 + Math.floor(Math.random() * 8999));
       document.getElementById("vipName").textContent = name;
       document.getElementById("vipMeta").textContent = state.role + (loc ? " · " + loc : "") + " · " + email;
-      setStep(3);
       if (heroMsg) {
         heroMsg.textContent = "VIP Pass reserved for " + email + "!";
         heroMsg.className = "fmsg ok";
@@ -682,10 +603,37 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
     } catch (err) {
       errEl.textContent = (err && err.message) ? err.message : "Could not submit right now. Please try again.";
     } finally {
-      subBtn.disabled = false;
-      subBtn.textContent = "Unlock VIP Pass ✓";
+      nextBtn.disabled = false;
+      nextBtn.textContent = "Finish ✓";
     }
-  });
+  }
+
+  nextBtn.onclick = function () {
+    errEl.textContent = "";
+    if (curStep === 1) {
+      var name = document.getElementById("fName").value.trim();
+      var email = document.getElementById("fEmail").value.trim();
+      if (name.length < 2) { errEl.textContent = "Please enter your name."; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = "Please enter a valid email address."; return; }
+    }
+    if (curStep === 3 && state.promote === "No") {
+      renderStep(5);
+      return;
+    }
+    if (curStep < 5) {
+      renderStep(curStep + 1);
+    } else {
+      submitAll();
+    }
+  };
+
+  try {
+    var prev = localStorage.getItem("mogedit_wait_email");
+    if (prev && heroMsg) {
+      heroMsg.textContent = "VIP Pass reserved for " + prev + " — see you on Dec 10!";
+      heroMsg.className = "fmsg ok";
+    }
+  } catch (_) {}
 })();
 </script>
 </body>
